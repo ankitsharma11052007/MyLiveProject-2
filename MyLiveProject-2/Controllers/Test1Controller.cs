@@ -12,5 +12,10 @@ namespace MyLiveProject_2.Controllers
         {
             return Ok("Test1 endpoint is working!");
         }
+        [Http[getbyid]
+        public IActionResult Get()
+        {
+            return Ok("Test1 endpoint is working!");
+        }
     }
 }
