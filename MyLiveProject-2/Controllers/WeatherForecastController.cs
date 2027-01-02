@@ -29,7 +29,18 @@ namespace MyLiveProject_2.Controllers
             })
             .ToArray();
         }
+        // New endpoint to get a weather forecast by ID
+        [HttpGet("GetWeatherForecastById/{id}")]
+        public IActionResult GetWeatherForecastById(int id)
+        {
+            var forecast = new WeatherForecast
+            {
+                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(id)),
+                TemperatureC = Random.Shared.Next(-20, 55),
+                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+            };
+            return Ok(forecast);
+        }
 
-        
     }
 }
