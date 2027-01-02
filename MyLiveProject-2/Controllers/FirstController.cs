@@ -12,9 +12,5 @@ namespace MyLiveProject_2.Controllers
         {
             return View();
         }
-                public IActionResult mobile_number()
-        {
-            return View();
-        }
     }
 }
