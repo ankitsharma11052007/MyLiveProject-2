@@ -42,5 +42,18 @@ namespace MyLiveProject_2.Controllers
             return Ok(forecast);
         }
 
+        // New endpoint to get a weather forecast by date
+
+        [HttpGet("GetWeatherForecastByDate/{date}")]
+        public IActionResult GetWeatherForecastByDate(DateOnly date)
+        {
+            var forecast = new WeatherForecast
+            {
+                Date = date,
+                TemperatureC = Random.Shared.Next(-20, 55),
+                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+            };
+            return Ok(forecast);
+        }
     }
 }
