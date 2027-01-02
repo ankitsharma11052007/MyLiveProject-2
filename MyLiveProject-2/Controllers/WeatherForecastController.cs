@@ -55,5 +55,17 @@ namespace MyLiveProject_2.Controllers
             };
             return Ok(forecast);
         }
+        // New endpoint to get a weather forecast by temperature
+        [HttpGet("GetWeatherForecastByTemperature/{temperature}")]
+        public IActionResult GetWeatherForecastByTemperature(int temperature)
+        {
+            var forecast = new WeatherForecast
+            {
+                Date = DateOnly.FromDateTime(DateTime.Now),
+                TemperatureC = temperature,
+                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+            };
+            return Ok(forecast);
+        }
     }
 }
